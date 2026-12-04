@@ -17,25 +17,35 @@ Use the tap-qualified name `steermesh/tap/mesh` on both macOS and Linux. A bare 
 
 `brew trust` needs Homebrew 5.1.15 or newer. If it reports "Unknown command", run `brew update` and try again.
 
-VaultBreak is optional:
-
-```bash
-brew install steermesh/tap/vaultbreak
-```
-
 ### One-liner (macOS and Linux, no Homebrew needed)
 
-```bash
-curl -fsSL https://raw.githubusercontent.com/SteerMesh/homebrew-tap/main/install.sh | bash
-mesh setup
-```
+1. Run the installer. It puts `mesh` in `~/.local/bin`.
+
+   ```bash
+   curl -fsSL https://raw.githubusercontent.com/SteerMesh/homebrew-tap/main/install.sh | bash
+   ```
+
+2. If the installer says `~/.local/bin` is not on your PATH, add it with the line it prints for your shell, then open a new terminal.
+3. Run setup:
+
+   ```bash
+   mesh setup
+   ```
 
 ### Windows (PowerShell)
 
-```powershell
-irm https://raw.githubusercontent.com/SteerMesh/homebrew-tap/main/install.ps1 | iex
-mesh setup
-```
+1. Run the installer. It puts `mesh` in `%LOCALAPPDATA%\SteerMesh\bin` and adds that folder to your user PATH.
+
+   ```powershell
+   irm https://raw.githubusercontent.com/SteerMesh/homebrew-tap/main/install.ps1 | iex
+   ```
+
+2. Open a new terminal so the PATH change takes effect.
+3. Run setup:
+
+   ```powershell
+   mesh setup
+   ```
 
 ## After install
 
@@ -45,7 +55,7 @@ mesh setup
 mesh install dev
 ```
 
-Mates install from signed `*.steermesh.dev` manifests, not from Homebrew: `mesh mates install synapse|grid|pulse|reflex|axon`.
+Mates install from signed `*.steermesh.dev` manifests, not from Homebrew. Use `mesh mates install <name>` — available mates: synapse, grid, pulse, axon, vaultbreak.
 
 ## What's in this tap
 
@@ -53,6 +63,8 @@ Mates install from signed `*.steermesh.dev` manifests, not from Homebrew: `mesh 
 |--------------|----------------------------------------------------------|
 | `mesh`       | AI steering rules compiler + agentic runtime + TUI       |
 | `vaultbreak` | VaultBreak CLI — secrets, handoffs, MCP for agents       |
+
+Install VaultBreak with `mesh mates install vaultbreak`. The `steermesh/tap/vaultbreak` formula also exists.
 
 The `grid`, `meshgrid`, and `meshnet` formulas are deprecated. They stay in the tap so existing installs keep resolving. Install Grid with `mesh mates install grid` instead.
 

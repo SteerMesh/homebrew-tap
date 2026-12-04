@@ -7,7 +7,7 @@ class Grid < Formula
   # Frozen at 0.4.0 so existing installs still resolve. New installs come
   # from the signed mate manifest instead: mesh mates install grid.
   deprecate! date:    "2026-12-03",
-             because: "is now a Mesh mate — run `mesh mates install grid` (signed, from dl-grid.steermesh.dev)"
+             because: "is now a Mesh mate — run `mesh mates install grid`"
 
   on_macos do
     if Hardware::CPU.arm?

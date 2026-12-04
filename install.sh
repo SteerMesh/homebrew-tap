@@ -60,8 +60,18 @@ if echo "$PATH" | grep -q "$INSTALL_DIR"; then
   echo "✓ ${INSTALL_DIR} is in your PATH"
 else
   echo "⚠ Add ${INSTALL_DIR} to your PATH:"
-  echo "  echo 'export PATH=\"${INSTALL_DIR}:\$PATH\"' >> ~/.bashrc"
-  echo "  source ~/.bashrc"
+  case "${SHELL##*/}" in
+    zsh) RC_FILE=".zshrc" ;;
+    bash) RC_FILE=".bashrc" ;;
+    *) RC_FILE="" ;;
+  esac
+  if [ -n "$RC_FILE" ]; then
+    echo "  echo 'export PATH=\"${INSTALL_DIR}:\$PATH\"' >> ~/${RC_FILE}"
+    echo "  source ~/${RC_FILE}"
+  else
+    echo "  export PATH=\"${INSTALL_DIR}:\$PATH\""
+    echo "  (add that line to your shell's startup file to keep it)"
+  fi
 fi
 
 echo ""
