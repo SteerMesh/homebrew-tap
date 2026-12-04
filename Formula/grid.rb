@@ -34,6 +34,6 @@ class Grid < Formula
   end
 
   test do
-    assert_match "grid version v0.1.2", shell_output("#{bin}/grid --version")
+    assert_match "grid version v#{version}", shell_output("#{bin}/grid --version")
   end
 end

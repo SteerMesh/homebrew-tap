@@ -1,18 +1,18 @@
 #!/bin/bash
 set -e
 
-# SteerMesh installer — installs mesh + meshnet binaries
+# SteerMesh installer — installs the mesh binary
 # Usage: curl -fsSL https://raw.githubusercontent.com/SteerMesh/homebrew-tap/main/install.sh | bash
 
 BASE_URL="https://github.com/SteerMesh/homebrew-tap/releases/download"
 INSTALL_DIR="${INSTALL_DIR:-$HOME/.local/bin}"
 
-# Resolve the latest published version for a release-tag prefix (e.g. "mesh"
-# or "meshnet") from this repo's own Releases API, so we never hardcode a
+# Resolve the latest published version for a release-tag prefix (e.g. "mesh")
+# from this repo's own Releases API, so we never hardcode a
 # version that goes stale. Releases here are tagged "<prefix>-vX.Y.Z" and the
 # API returns them newest-first.
 resolve_latest() {
-  # $1 = tag prefix, e.g. "mesh" or "meshnet"
+  # $1 = tag prefix, e.g. "mesh"
   curl -fsSL "https://api.github.com/repos/SteerMesh/homebrew-tap/releases" 2>/dev/null \
     | grep '"tag_name"' \
     | grep "\"${1}-v" \
@@ -21,7 +21,6 @@ resolve_latest() {
 }
 
 MESH_VERSION="$(resolve_latest mesh || true)"
-MESHNET_VERSION="$(resolve_latest meshnet || true)"
 
 if [ -z "$MESH_VERSION" ]; then
   echo "Could not resolve latest mesh release from homebrew-tap. Check: https://github.com/SteerMesh/homebrew-tap/releases"
@@ -55,22 +54,6 @@ else
   echo "    Check: https://github.com/SteerMesh/homebrew-tap/releases"
 fi
 
-# Install meshnet
-if [ -z "$MESHNET_VERSION" ]; then
-  echo "  ⚠ Could not resolve latest meshnet release; skipping meshnet install."
-  echo "    Check: https://github.com/SteerMesh/homebrew-tap/releases"
-else
-  echo "Installing meshnet ${MESHNET_VERSION}..."
-  MESHNET_URL="${BASE_URL}/meshnet-${MESHNET_VERSION}/meshnet-${OS}-${ARCH}.tar.gz"
-  if curl -fsSL "$MESHNET_URL" | tar xz -C "$INSTALL_DIR"; then
-    chmod +x "${INSTALL_DIR}/meshnet"
-    echo "  ✓ meshnet ${MESHNET_VERSION} installed"
-  else
-    echo "  ✗ Failed to download meshnet from ${MESHNET_URL}"
-    echo "    Check: https://github.com/SteerMesh/homebrew-tap/releases"
-  fi
-fi
-
 # PATH check
 echo ""
 if echo "$PATH" | grep -q "$INSTALL_DIR"; then
@@ -83,6 +66,8 @@ fi
 
 echo ""
 echo "Next steps:"
-echo "  mesh pad add https://github.com/SteerMesh/meshpad.git"
-echo "  meshnet init --name $(hostname)"
+echo "  mesh setup"
+echo "  mesh install dev"
 echo "  mesh chat --agent orchestrator"
+echo ""
+echo "Add mates when you need them: mesh mates install <name>"
