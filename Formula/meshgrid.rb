@@ -4,10 +4,9 @@ class Meshgrid < Formula
   version "0.1.0"
   license "MIT"
 
-  # Last release under the meshgrid name. New installs should use grid.
-  deprecate! date:                "2026-09-28",
-             because:             "was renamed to grid (dropping the mesh- prefix, family-wide) — install steermesh/tap/grid instead",
-             replacement_formula: "steermesh/tap/grid"
+  # Last release under the meshgrid name. Grid is now a Mesh mate.
+  deprecate! date:    "2026-09-28",
+             because: "was renamed to grid, now a Mesh mate — run `mesh mates install grid`"
 
   on_macos do
     if Hardware::CPU.arm?
@@ -35,9 +34,9 @@ class Meshgrid < Formula
 
   def caveats
     <<~EOS
-      meshgrid has been renamed to grid (dropping the mesh- prefix family-wide).
+      meshgrid has been renamed to grid, which now installs as a Mesh mate.
       Existing installs keep working; new installs should use:
-        brew install steermesh/tap/grid
+        mesh mates install grid
     EOS
   end
 

@@ -4,6 +4,11 @@ class Grid < Formula
   version "0.4.0"
   license "MIT"
 
+  # Frozen at 0.4.0 so existing installs still resolve. New installs come
+  # from the signed mate manifest instead: mesh mates install grid.
+  deprecate! date:    "2026-12-03",
+             because: "is now a Mesh mate — run `mesh mates install grid`"
+
   on_macos do
     if Hardware::CPU.arm?
       url "https://github.com/SteerMesh/homebrew-tap/releases/download/grid-v0.4.0/grid-darwin-arm64.tar.gz"
@@ -29,6 +34,6 @@ class Grid < Formula
   end
 
   test do
-    assert_match "grid version v0.1.2", shell_output("#{bin}/grid --version")
+    assert_match "grid version v#{version}", shell_output("#{bin}/grid --version")
   end
 end
