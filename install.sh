@@ -62,7 +62,13 @@ else
   echo "⚠ Add ${INSTALL_DIR} to your PATH:"
   case "${SHELL##*/}" in
     zsh) RC_FILE=".zshrc" ;;
-    bash) RC_FILE=".bashrc" ;;
+    bash)
+      if [ "$OS" = "darwin" ]; then
+        RC_FILE=".bash_profile"
+      else
+        RC_FILE=".bashrc"
+      fi
+      ;;
     *) RC_FILE="" ;;
   esac
   if [ -n "$RC_FILE" ]; then
