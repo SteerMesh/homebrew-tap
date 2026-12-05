@@ -55,7 +55,7 @@ Use the tap-qualified name `steermesh/tap/mesh` on both macOS and Linux. A bare 
 mesh install dev
 ```
 
-Mates install from signed `*.steermesh.dev` manifests, not from Homebrew. Use `mesh mates install <name>` — available mates: synapse, grid, pulse, axon, vaultbreak.
+Mates install from signed `*.steermesh.dev` manifests, not from Homebrew. Use `mesh mates install <name>` — available mates: synapse, grid, pulse, axon, reflex, vaultbreak.
 
 ## What's in this tap
 
